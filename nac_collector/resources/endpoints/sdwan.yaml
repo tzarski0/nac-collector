@@ -1,11 +1,20 @@
 - name: transport_feature_profile
   endpoint: /v1/feature-profile/sdwan/transport
   children:
-  - name: transport_cellular_profile
-    endpoint: /cellular-profile
+  - name: transport_ipv4_acl
+    endpoint: /ipv4-acl
   - name: transport_wan_vpn
     endpoint: /wan/vpn
     children:
+    - name: transport_wan_vpn_interface_dsl_ipoe
+      endpoint: /interface/dsl-ipoe
+    - name: transport_wan_vpn_interface_ipsec
+      endpoint: /interface/ipsec
+      children:
+      - name: transport_wan_vpn_interface_ipsec_feature_associate_tracker
+        endpoint: /tracker
+    - name: transport_wan_vpn_interface_t1_e1_serial
+      endpoint: /interface/serial
     - name: transport_wan_vpn_interface_cellular
       endpoint: /interface/cellular
       children:
@@ -14,298 +23,235 @@
         endpoint: /tracker
       - name: transport_wan_vpn_interface_cellular_feature_associate_tracker
         endpoint: /tracker
-    - name: transport_wan_vpn_interface_ipsec
-      endpoint: /interface/ipsec
-      children:
-      - name: transport_wan_vpn_interface_ipsec_feature_associate_tracker
-        endpoint: /tracker
-    - name: transport_wan_vpn_interface_t1_e1_serial
-      endpoint: /interface/serial
-    - name: transport_wan_vpn_interface_ethernet
-      endpoint: /interface/ethernet
-      children:
-      - name: 
-          transport_wan_vpn_interface_ethernet_feature_associate_ipv6_tracker_group
-        endpoint: /ipv6-trackergroup
-      - name: 
-          transport_wan_vpn_interface_ethernet_feature_associate_ipv6_tracker
-        endpoint: /ipv6-tracker
-      - name: transport_wan_vpn_interface_ethernet_feature_associate_tracker
-        endpoint: /tracker
-      - name: 
-          transport_wan_vpn_interface_ethernet_feature_associate_tracker_group
-        endpoint: /trackergroup
-    - name: transport_wan_vpn_interface_dsl_ipoe
-      endpoint: /interface/dsl-ipoe
     - name: transport_wan_vpn_interface_gre
       endpoint: /interface/gre
       children:
       - name: transport_wan_vpn_interface_gre_feature_associate_tracker
         endpoint: /tracker
-    - name: transport_wan_vpn_feature_associate_routing_ospfv3_ipv6
-      endpoint: /routing/ospfv3/ipv6
-    - name: transport_wan_vpn_feature_associate_routing_ospf
-      endpoint: /routing/ospf
-    - name: transport_wan_vpn_feature_associate_routing_ospfv3_ipv4
-      endpoint: /routing/ospfv3/ipv4
+    - name: transport_wan_vpn_interface_ethernet
+      endpoint: /interface/ethernet
+      children:
+      - name: 
+          transport_wan_vpn_interface_ethernet_feature_associate_tracker_group
+        endpoint: /trackergroup
+      - name: transport_wan_vpn_interface_ethernet_feature_associate_tracker
+        endpoint: /tracker
+      - name: 
+          transport_wan_vpn_interface_ethernet_feature_associate_ipv6_tracker
+        endpoint: /ipv6-tracker
+      - name: 
+          transport_wan_vpn_interface_ethernet_feature_associate_ipv6_tracker_group
+        endpoint: /ipv6-trackergroup
     - name: transport_wan_vpn_feature_associate_routing_bgp
       endpoint: /routing/bgp
+    - name: transport_wan_vpn_feature_associate_routing_ospf
+      endpoint: /routing/ospf
+    - name: transport_wan_vpn_feature_associate_routing_ospfv3_ipv6
+      endpoint: /routing/ospfv3/ipv6
+    - name: transport_wan_vpn_feature_associate_routing_ospfv3_ipv4
+      endpoint: /routing/ospfv3/ipv4
+  - name: transport_routing_bgp
+    endpoint: /routing/bgp
+  - name: transport_tracker_group
+    endpoint: /trackergroup
   - name: transport_routing_ospfv3_ipv4
     endpoint: /routing/ospfv3/ipv4
-  - name: transport_gps
-    endpoint: /gps
+  - name: transport_tracker
+    endpoint: /tracker
+  - name: transport_ipv6_tracker_group
+    endpoint: /ipv6-trackergroup
+  - name: transport_routing_ospfv3_ipv6
+    endpoint: /routing/ospfv3/ipv6
+  - name: transport_routing_ospf
+    endpoint: /routing/ospf
+  - name: transport_ipv6_tracker
+    endpoint: /ipv6-tracker
   - name: transport_management_vpn
     endpoint: /management/vpn
     children:
     - name: transport_management_vpn_interface_ethernet
       endpoint: /interface/ethernet
-  - name: transport_routing_ospf
-    endpoint: /routing/ospf
-  - name: transport_tracker_group
-    endpoint: /trackergroup
-  - name: transport_route_policy
-    endpoint: /route-policy
-  - name: transport_ipv6_tracker_group
-    endpoint: /ipv6-trackergroup
-  - name: transport_routing_ospfv3_ipv6
-    endpoint: /routing/ospfv3/ipv6
-  - name: transport_ipv4_acl
-    endpoint: /ipv4-acl
-  - name: transport_tracker
-    endpoint: /tracker
-  - name: transport_routing_bgp
-    endpoint: /routing/bgp
-  - name: transport_ipv6_tracker
-    endpoint: /ipv6-tracker
   - name: transport_cellular_controller
     endpoint: /cellular-controller
     children:
-    - name: transport_cellular_controller_feature_associate_cellular_profile
-      endpoint: /cellular-profile
     - name: transport_cellular_controller_feature_associate_gps
       endpoint: /gps
+    - name: transport_cellular_controller_feature_associate_cellular_profile
+      endpoint: /cellular-profile
+  - name: transport_cellular_profile
+    endpoint: /cellular-profile
+  - name: transport_route_policy
+    endpoint: /route-policy
+  - name: transport_gps
+    endpoint: /gps
   - name: transport_ipv6_acl
     endpoint: /ipv6-acl
   - name: transport_t1_e1_controller
     endpoint: /t1-e1-controller
-- name: service_feature_profile
-  endpoint: /v1/feature-profile/sdwan/service
+- name: system_feature_profile
+  endpoint: /v1/feature-profile/sdwan/system
   children:
-  - name: service_switchport
-    endpoint: /switchport
-  - name: service_routing_ospfv3_ipv6
-    endpoint: /routing/ospfv3/ipv6
-  - name: service_lan_vpn
-    endpoint: /lan/vpn
-    children:
-    - name: service_lan_vpn_interface_gre
-      endpoint: /interface/gre
-    - name: service_lan_vpn_interface_ethernet
-      endpoint: /interface/ethernet
-      children:
-      - name: service_lan_vpn_ethernet_interface_feature_associate_tracker
-        endpoint: /tracker
-      - name: service_lan_vpn_ethernet_interface_feature_associate_tracker_group
-        endpoint: /trackergroup
-      - name: service_lan_vpn_ethernet_interface_feature_associate_dhcp_server
-        endpoint: /dhcp-server
-    - name: service_lan_vpn_interface_ipsec
-      endpoint: /interface/ipsec
-      children:
-      - name: service_lan_vpn_ethernet_ipsec_feature_associate_dhcp_server
-        endpoint: /dhcp-server
-    - name: service_lan_vpn_interface_svi
-      endpoint: /interface/svi
-      children:
-      - name: service_lan_vpn_ethernet_svi_feature_associate_dhcp_server
-        endpoint: /dhcp-server
-    - name: service_lan_vpn_feature_associate_routing_ospf
-      endpoint: /routing/ospf
-    - name: service_lan_vpn_feature_associate_routing_ospfv3_ipv4
-      endpoint: /routing/ospfv3/ipv4
-    - name: service_lan_vpn_feature_associate_mulitcast
-      endpoint: /routing/multicast
-    - name: service_lan_vpn_feature_associate_routing_eigrp
-      endpoint: /routing/eigrp
-    - name: service_lan_vpn_feature_associate_routing_bgp
-      endpoint: /routing/bgp
-    - name: service_lan_vpn_feature_associate_routing_ospfv3_ipv6
-      endpoint: /routing/ospfv3/ipv6
-  - name: service_routing_ospf
-    endpoint: /routing/ospf
-  - name: service_route_policy
-    endpoint: /route-policy
-  - name: service_tracker
-    endpoint: /tracker
-  - name: service_routing_ospfv3_ipv4
-    endpoint: /routing/ospfv3/ipv4
-  - name: service_object_tracker
-    endpoint: /objecttracker
-  - name: service_object_tracker_group
-    endpoint: /objecttrackergroup
-  - name: service_dual_router_ha
-    endpoint: /dual-router-ha
-  - name: service_wireless_lan
-    endpoint: /wirelesslan
-  - name: service_routing_eigrp
-    endpoint: /routing/eigrp
-  - name: service_dhcp_server
-    endpoint: /dhcp-server
-  - name: service_ipv4_acl
-    endpoint: /ipv4-acl
-  - name: service_tracker_group
-    endpoint: /trackergroup
-  - name: service_multicast
-    endpoint: /routing/multicast
-  - name: service_appqoe
-    endpoint: /appqoe
-  - name: service_ipv6_acl
-    endpoint: /ipv6-acl
-  - name: service_routing_bgp
-    endpoint: /routing/bgp
-- name: application_priority_feature_profile
-  endpoint: /v1/feature-profile/sdwan/application-priority
-  children:
-  - name: application_priority_traffic_policy
-    endpoint: /traffic-policy
-  - name: application_priority_policy_settings
-    endpoint: /policy-settings
-  - name: application_priority_qos
-    endpoint: /qos-policy
-- name: embedded_security_feature_profile
-  endpoint: /v1/feature-profile/sdwan/embedded-security
-  children:
-  - name: embedded_security_ngfw
-    endpoint: /unified/ngfirewall
-  - name: embedded_security
-    endpoint: /policy
-- name: policy_object_feature_profile_parcels
+  - name: system_security
+    endpoint: /security
+  - name: system_logging
+    endpoint: /logging
+  - name: system_omp
+    endpoint: /omp
+  - name: system_flexible_port_speed
+    endpoint: /flexible-port-speed
+  - name: system_bfd
+    endpoint: /bfd
+  - name: system_ipv4_device_access
+    endpoint: /ipv4-device-access-policy
+  - name: system_perfomance_monitoring
+    endpoint: /perfmonitor
+  - name: system_global
+    endpoint: /global
+  - name: system_ipv6_device_access
+    endpoint: /ipv6-device-access-policy
+  - name: system_mrf
+    endpoint: /mrf
+  - name: system_remote_access
+    endpoint: /remote-access
+  - name: system_snmp
+    endpoint: /snmp
+  - name: system_ca_certificate
+    endpoint: /ca-cert
+  - name: system_basic
+    endpoint: /basic
+  - name: system_aaa
+    endpoint: /aaa
+  - name: system_ntp
+    endpoint: /ntp
+  - name: system_banner
+    endpoint: /banner
+- name: policy_object_feature_profile
   endpoint: /v1/feature-profile/sdwan/policy-object
   children:
   - &id001
-    name: policy_object_standard_community_list
-    endpoint: /standard-community
-  - &id002
-    name: policy_object_unified_tls_ssl_decryption
-    endpoint: /unified/ssl-decryption
-  - &id003
-    name: policy_object_sla_class_list
-    endpoint: /sla-class
-  - &id004
-    name: policy_object_security_ips_signature
-    endpoint: /security-ipssignature
-  - &id005
-    name: policy_object_security_url_block_list
-    endpoint: /security-urllist
-  - &id006
-    name: policy_object_security_url_allow_list
-    endpoint: /security-urllist
-  - &id007
-    name: policy_object_unified_advanced_malware_protection
-    endpoint: /unified/advanced-malware-protection
-  - &id008
-    name: policy_object_application_list
-    endpoint: /app-list
-  - &id009
-    name: policy_object_color_list
-    endpoint: /color
-  - &id010
-    name: policy_object_security_local_domain_list
-    endpoint: /security-localdomain
-  - &id011
-    name: policy_object_mirror
-    endpoint: /mirror
-  - &id012
-    name: policy_object_ipv4_prefix_list
-    endpoint: /prefix
-  - &id013
-    name: policy_object_security_port_list
-    endpoint: /security-port
-  - &id014
-    name: policy_object_unified_advanced_inspection_profile
-    endpoint: /unified/advanced-inspection-profile
-  - &id015
-    name: policy_object_security_protocol_list
-    endpoint: /security-protocolname
-  - &id016
-    name: policy_object_security_fqdn_list
-    endpoint: /security-fqdn
-  - &id017
-    name: policy_object_app_probe_class
-    endpoint: /app-probe
-  - &id018
-    name: policy_object_security_scalable_group_tag_list
-    endpoint: /security-scalablegrouptag
-  - &id019
-    name: policy_object_unified_intrusion_prevention
-    endpoint: /unified/intrusion-prevention
-  - &id020
-    name: policy_object_expanded_community_list
-    endpoint: /expanded-community
-  - &id021
-    name: policy_object_security_zone
-    endpoint: /security-zone
-  - &id022
-    name: policy_object_security_object_group
-    endpoint: /security-object-group
-  - &id023
-    name: policy_object_data_ipv4_prefix_list
-    endpoint: /data-prefix
-  - &id024
-    name: policy_object_security_rule_set
-    endpoint: /security-rule-set
-  - &id025
-    name: policy_object_vpn_group
-    endpoint: /vpn-group
-  - &id026
-    name: policy_object_unified_tls_ssl_profile
-    endpoint: /unified/ssl-decryption-profile
-  - &id027
     name: policy_object_security_ips_signature_set
     endpoint: /security-ipssignatureset
-  - &id028
-    name: policy_object_security_data_ipv4_prefix_list
-    endpoint: /security-data-ip-prefix
-  - &id029
-    name: policy_object_unified_url_filtering
-    endpoint: /unified/url-filtering
-  - &id030
-    name: policy_object_preferred_color_group
-    endpoint: /preferred-color-group
-  - &id031
+  - &id002
+    name: policy_object_unified_advanced_malware_protection
+    endpoint: /unified/advanced-malware-protection
+  - &id003
+    name: policy_object_ipv4_prefix_list
+    endpoint: /prefix
+  - &id004
     name: policy_object_security_data_ipv6_prefix_list
     endpoint: /security-data-ipv6-prefix
-  - &id032
-    name: policy_object_security_geolocation_list
-    endpoint: /security-geolocation
-  - &id033
-    name: policy_object_ipv6_prefix_list
-    endpoint: /ipv6-prefix
-  - &id034
+  - &id005
+    name: policy_object_standard_community_list
+    endpoint: /standard-community
+  - &id006
+    name: policy_object_security_protocol_list
+    endpoint: /security-protocolname
+  - &id007
+    name: policy_object_security_object_group
+    endpoint: /security-object-group
+  - &id008
+    name: policy_object_app_probe_class
+    endpoint: /app-probe
+  - &id009
     name: policy_object_as_path_list
     endpoint: /as-path
-  - &id035
-    name: policy_object_policer
-    endpoint: /policer
-  - &id036
-    name: policy_object_class_map
-    endpoint: /class
-  - &id037
+  - &id010
+    name: policy_object_application_list
+    endpoint: /app-list
+  - &id011
+    name: policy_object_security_zone
+    endpoint: /security-zone
+  - &id012
+    name: policy_object_unified_tls_ssl_decryption
+    endpoint: /unified/ssl-decryption
+  - &id013
     name: policy_object_security_identity_list
     endpoint: /security-identity
-  - &id038
-    name: policy_object_extended_community_list
-    endpoint: /ext-community
-  - &id039
+  - &id014
     name: policy_object_tloc_list
     endpoint: /tloc
-  - &id040
-    name: policy_object_security_local_application_list
-    endpoint: /security-localapp
-  - &id041
+  - &id015
+    name: policy_object_preferred_color_group
+    endpoint: /preferred-color-group
+  - &id016
+    name: policy_object_data_ipv4_prefix_list
+    endpoint: /data-prefix
+  - &id017
+    name: policy_object_policer
+    endpoint: /policer
+  - &id018
+    name: policy_object_unified_advanced_inspection_profile
+    endpoint: /unified/advanced-inspection-profile
+  - &id019
+    name: policy_object_unified_tls_ssl_profile
+    endpoint: /unified/ssl-decryption-profile
+  - &id020
     name: policy_object_data_ipv6_prefix_list
     endpoint: /data-ipv6-prefix
-- name: policy_object_feature_profile
+  - &id021
+    name: policy_object_ipv6_prefix_list
+    endpoint: /ipv6-prefix
+  - &id022
+    name: policy_object_security_data_ipv4_prefix_list
+    endpoint: /security-data-ip-prefix
+  - &id023
+    name: policy_object_security_rule_set
+    endpoint: /security-rule-set
+  - &id024
+    name: policy_object_color_list
+    endpoint: /color
+  - &id025
+    name: policy_object_security_local_application_list
+    endpoint: /security-localapp
+  - &id026
+    name: policy_object_expanded_community_list
+    endpoint: /expanded-community
+  - &id027
+    name: policy_object_security_url_block_list
+    endpoint: /security-urllist
+  - &id028
+    name: policy_object_security_url_allow_list
+    endpoint: /security-urllist
+  - &id029
+    name: policy_object_security_scalable_group_tag_list
+    endpoint: /security-scalablegrouptag
+  - &id030
+    name: policy_object_security_port_list
+    endpoint: /security-port
+  - &id031
+    name: policy_object_security_geolocation_list
+    endpoint: /security-geolocation
+  - &id032
+    name: policy_object_vpn_group
+    endpoint: /vpn-group
+  - &id033
+    name: policy_object_extended_community_list
+    endpoint: /ext-community
+  - &id034
+    name: policy_object_security_ips_signature
+    endpoint: /security-ipssignature
+  - &id035
+    name: policy_object_security_fqdn_list
+    endpoint: /security-fqdn
+  - &id036
+    name: policy_object_sla_class_list
+    endpoint: /sla-class
+  - &id037
+    name: policy_object_unified_url_filtering
+    endpoint: /unified/url-filtering
+  - &id038
+    name: policy_object_mirror
+    endpoint: /mirror
+  - &id039
+    name: policy_object_security_local_domain_list
+    endpoint: /security-localdomain
+  - &id040
+    name: policy_object_unified_intrusion_prevention
+    endpoint: /unified/intrusion-prevention
+  - &id041
+    name: policy_object_class_map
+    endpoint: /class
+- name: policy_object_feature_profile_parcels
   endpoint: /v1/feature-profile/sdwan/policy-object
   children:
   - *id001
@@ -349,43 +295,81 @@
   - *id039
   - *id040
   - *id041
-- name: system_feature_profile
-  endpoint: /v1/feature-profile/sdwan/system
+- name: service_feature_profile
+  endpoint: /v1/feature-profile/sdwan/service
   children:
-  - name: system_snmp
-    endpoint: /snmp
-  - name: system_global
-    endpoint: /global
-  - name: system_aaa
-    endpoint: /aaa
-  - name: system_perfomance_monitoring
-    endpoint: /perfmonitor
-  - name: system_omp
-    endpoint: /omp
-  - name: system_ipv4_device_access
-    endpoint: /ipv4-device-access-policy
-  - name: system_bfd
-    endpoint: /bfd
-  - name: system_remote_access
-    endpoint: /remote-access
-  - name: system_banner
-    endpoint: /banner
-  - name: system_flexible_port_speed
-    endpoint: /flexible-port-speed
-  - name: system_mrf
-    endpoint: /mrf
-  - name: system_ntp
-    endpoint: /ntp
-  - name: system_ipv6_device_access
-    endpoint: /ipv6-device-access-policy
-  - name: system_logging
-    endpoint: /logging
-  - name: system_ca_certificate
-    endpoint: /ca-cert
-  - name: system_basic
-    endpoint: /basic
-  - name: system_security
-    endpoint: /security
+  - name: service_lan_vpn
+    endpoint: /lan/vpn
+    children:
+    - name: service_lan_vpn_interface_ethernet
+      endpoint: /interface/ethernet
+      children:
+      - name: service_lan_vpn_ethernet_interface_feature_associate_tracker
+        endpoint: /tracker
+      - name: service_lan_vpn_ethernet_interface_feature_associate_dhcp_server
+        endpoint: /dhcp-server
+      - name: service_lan_vpn_ethernet_interface_feature_associate_tracker_group
+        endpoint: /trackergroup
+    - name: service_lan_vpn_interface_svi
+      endpoint: /interface/svi
+      children:
+      - name: service_lan_vpn_ethernet_svi_feature_associate_dhcp_server
+        endpoint: /dhcp-server
+    - name: service_lan_vpn_interface_gre
+      endpoint: /interface/gre
+    - name: service_lan_vpn_interface_ipsec
+      endpoint: /interface/ipsec
+      children:
+      - name: service_lan_vpn_ethernet_ipsec_feature_associate_dhcp_server
+        endpoint: /dhcp-server
+    - name: service_lan_vpn_feature_associate_routing_ospf
+      endpoint: /routing/ospf
+    - name: service_lan_vpn_feature_associate_routing_bgp
+      endpoint: /routing/bgp
+    - name: service_lan_vpn_feature_associate_mulitcast
+      endpoint: /routing/multicast
+    - name: service_lan_vpn_feature_associate_routing_eigrp
+      endpoint: /routing/eigrp
+    - name: service_lan_vpn_feature_associate_routing_ospfv3_ipv4
+      endpoint: /routing/ospfv3/ipv4
+    - name: service_lan_vpn_feature_associate_routing_ospfv3_ipv6
+      endpoint: /routing/ospfv3/ipv6
+  - name: service_routing_ospf
+    endpoint: /routing/ospf
+  - name: service_wireless_lan
+    endpoint: /wirelesslan
+  - name: service_route_policy
+    endpoint: /route-policy
+  - name: service_object_tracker
+    endpoint: /objecttracker
+  - name: service_dhcp_server
+    endpoint: /dhcp-server
+  - name: service_routing_eigrp
+    endpoint: /routing/eigrp
+  - name: service_switchport
+    endpoint: /switchport
+  - name: service_dual_router_ha
+    endpoint: /dual-router-ha
+  - name: service_appqoe
+    endpoint: /appqoe
+  - name: service_multicast
+    endpoint: /routing/multicast
+  - name: service_tracker_group
+    endpoint: /trackergroup
+  - name: service_tracker
+    endpoint: /tracker
+  - name: service_routing_ospfv3_ipv4
+    endpoint: /routing/ospfv3/ipv4
+  - name: service_ipv4_acl
+    endpoint: /ipv4-acl
+  - name: service_routing_bgp
+    endpoint: /routing/bgp
+  - name: service_object_tracker_group
+    endpoint: /objecttrackergroup
+  - name: service_ipv6_acl
+    endpoint: /ipv6-acl
+  - name: service_routing_ospfv3_ipv6
+    endpoint: /routing/ospfv3/ipv6
 - name: sse_feature_profile
   endpoint: /v1/feature-profile/sdwan/sse
   children:
@@ -393,38 +377,136 @@
     endpoint: /cisco
   - name: sse_zscaler
     endpoint: /zscaler
-- name: other_feature_profile
-  endpoint: /v1/feature-profile/sdwan/other
+- name: topology_feature_profile
+  endpoint: /v1/feature-profile/sdwan/topology
   children:
-  - name: other_ucse
-    endpoint: /ucse
-  - name: other_trustsec
-    endpoint: /trustsec
-  - name: other_thousandeyes
-    endpoint: /thousandeyes
+  - name: topology_mesh
+    endpoint: /mesh
+  - name: topology_custom_control
+    endpoint: /custom-control
+  - name: topology_hubspoke
+    endpoint: /hubspoke
+- name: application_priority_feature_profile
+  endpoint: /v1/feature-profile/sdwan/application-priority
+  children:
+  - name: application_priority_traffic_policy
+    endpoint: /traffic-policy
+  - name: application_priority_qos
+    endpoint: /qos-policy
+  - name: application_priority_policy_settings
+    endpoint: /policy-settings
 - name: sig_security_feature_profile
   endpoint: /v1/feature-profile/sdwan/sig-security
   children:
   - name: sig
     endpoint: /sig
+- name: embedded_security_feature_profile
+  endpoint: /v1/feature-profile/sdwan/embedded-security
+  children:
+  - name: embedded_security_ngfw
+    endpoint: /unified/ngfirewall
+  - name: embedded_security
+    endpoint: /policy
+- name: other_feature_profile
+  endpoint: /v1/feature-profile/sdwan/other
+  children:
+  - name: other_trustsec
+    endpoint: /trustsec
+  - name: other_thousandeyes
+    endpoint: /thousandeyes
+  - name: other_ucse
+    endpoint: /ucse
 - name: dns_security_feature_profile
   endpoint: /v1/feature-profile/sdwan/dns-security
   children:
   - name: dns_security
     endpoint: /dns
-- name: topology_feature_profile
-  endpoint: /v1/feature-profile/sdwan/topology
-  children:
-  - name: topology_hubspoke
-    endpoint: /hubspoke
-  - name: topology_mesh
-    endpoint: /mesh
-  - name: topology_custom_control
-    endpoint: /custom-control
-- name: scope
-  endpoint: /v1/resource-domain/
+- name: feature_templates
+  endpoint: /template/feature/object/%i
+- name: mesh_topology_policy_definition
+  endpoint: /template/policy/definition/mesh/
+- name: centralized_policy
+  endpoint: /template/policy/vsmart/
+- name: custom_control_topology_policy_definition
+  endpoint: /template/policy/definition/control/
+- name: security_policy
+  endpoint: /template/policy/security/
+- name: ipv6_acl_policy_definition
+  endpoint: /template/policy/definition/aclv6/
+- name: site_list_policy_object
+  endpoint: /template/policy/list/site/
+- name: data_ipv6_prefix_list_policy_object
+  endpoint: /template/policy/list/dataipv6prefix/
+- name: ipv4_prefix_list_policy_object
+  endpoint: /template/policy/list/prefix/
+- name: domain_list_policy_object
+  endpoint: /template/policy/list/localdomain/
+- name: custom_application
+  endpoint: /template/policy/customapp/
+- name: object_group_policy_definition
+  endpoint: /template/policy/definition/securitygroup/
+- name: configuration_group
+  endpoint: /v1/config-group/
+- name: configuration_group_devices
+  endpoint: /v1/config-group/
+- name: localized_policy
+  endpoint: /template/policy/vedge/
+- name: application_aware_routing_policy_definition
+  endpoint: /template/policy/definition/approute/
 - name: advanced_malware_protection_policy_definition
   endpoint: /template/policy/definition/advancedMalwareProtection/
+- name: ipv6_device_acl_policy_definition
+  endpoint: /template/policy/definition/deviceaccesspolicyv6/
+- name: rule_set_policy_definition
+  endpoint: /template/policy/definition/ruleset/
+- name: ipv4_device_acl_policy_definition
+  endpoint: /template/policy/definition/deviceaccesspolicy/
+- name: policy_group_devices
+  endpoint: /v1/policy-group/
+- name: policy_group
+  endpoint: /v1/policy-group/
+- name: sla_class_policy_object
+  endpoint: /template/policy/list/sla/
+- name: port_list_policy_object
+  endpoint: /template/policy/list/port/
+- name: geo_location_list_policy_object
+  endpoint: /template/policy/list/geolocation/
+- name: tag
+  endpoint: /v1/tags
+- name: allow_url_list_policy_object
+  endpoint: /template/policy/list/urlwhitelist/
+- name: intrusion_prevention_policy_definition
+  endpoint: /template/policy/definition/intrusionprevention/
+- name: policer_policy_object
+  endpoint: /template/policy/list/policer/
+- name: vedge_inventory
+  endpoint: /device/vedgeinventory/detail
+- name: topology_group
+  endpoint: /v1/topology-group/
+- name: rewrite_rule_policy_definition
+  endpoint: /template/policy/definition/rewriterule/
+- name: cloud_provider_settings
+  endpoint: /settings/configuration/cloudProviderSetting
+- name: ips_signature_list_policy_object
+  endpoint: /template/policy/list/ipssignature/
+- name: traffic_data_policy_definition
+  endpoint: /template/policy/definition/data/
+- name: region_list_policy_object
+  endpoint: /template/policy/list/region/
+- name: block_url_list_policy_object
+  endpoint: /template/policy/list/urlblacklist/
+- name: dns_security_policy_definition
+  endpoint: /template/policy/definition/dnssecurity/
+- name: device
+  endpoint: /device
+- name: tloc_list_policy_object
+  endpoint: /template/policy/list/tloc/
+- name: preferred_color_group_policy_object
+  endpoint: /template/policy/list/preferredcolorgroup/
+- name: expanded_community_list_policy_object
+  endpoint: /template/policy/list/expandedcommunity/
+- name: feature_device_template
+  endpoint: /template/device/object/%i
 - name: network_hierarchy_node
   endpoint: /v1/network-hierarchy
   children:
@@ -432,144 +514,62 @@
     endpoint: /network-settings/cflowd
   - name: network_hierarchy_security_logging
     endpoint: /network-settings/security-logging
-- name: mirror_policy_object
-  endpoint: /template/policy/list/mirror/
-- name: allow_url_list_policy_object
-  endpoint: /template/policy/list/urlwhitelist/
-- name: intrusion_prevention_policy_definition
-  endpoint: /template/policy/definition/intrusionprevention/
-- name: policy_group_devices
-  endpoint: /v1/policy-group/
-- name: policy_group
-  endpoint: /v1/policy-group/
+- name: zone_list_policy_object
+  endpoint: /template/policy/list/zone/
+- name: standard_community_list_policy_object
+  endpoint: /template/policy/list/community/
+- name: protocol_list_policy_object
+  endpoint: /template/policy/list/protocolname/
+- name: vpn_list_policy_object
+  endpoint: /template/policy/list/vpn/
 - name: cli_feature_profile
   endpoint: /v1/feature-profile/sdwan/cli
   children:
   - name: cli_config_feature
     endpoint: /config
-- name: hub_and_spoke_topology_policy_definition
-  endpoint: /template/policy/definition/hubandspoke/
-- name: topology_group
-  endpoint: /v1/topology-group/
-- name: extended_community_list_policy_object
-  endpoint: /template/policy/list/extcommunity/
-- name: custom_control_topology_policy_definition
-  endpoint: /template/policy/definition/control/
-- name: configuration_group
-  endpoint: /v1/config-group/
-- name: configuration_group_devices
-  endpoint: /v1/config-group/
-- name: ipv4_device_acl_policy_definition
-  endpoint: /template/policy/definition/deviceaccesspolicy/
-- name: cli_device_template
-  endpoint: /template/device/
-- name: device
-  endpoint: /device
-- name: sla_class_policy_object
-  endpoint: /template/policy/list/sla/
-- name: expanded_community_list_policy_object
-  endpoint: /template/policy/list/expandedcommunity/
-- name: port_list_policy_object
-  endpoint: /template/policy/list/port/
-- name: object_group_policy_definition
-  endpoint: /template/policy/definition/securitygroup/
-- name: block_url_list_policy_object
-  endpoint: /template/policy/list/urlblacklist/
-- name: rewrite_rule_policy_definition
-  endpoint: /template/policy/definition/rewriterule/
-- name: centralized_policy
-  endpoint: /template/policy/vsmart/
-- name: route_policy_definition
-  endpoint: /template/policy/definition/vedgeroute/
-- name: site_list_policy_object
-  endpoint: /template/policy/list/site/
-- name: tls_ssl_profile_policy_definition
-  endpoint: /template/policy/definition/sslutdprofile/
-- name: advanced_inspection_profile_policy_definition
-  endpoint: /template/policy/definition/advancedinspectionprofile/
-- name: ipv6_acl_policy_definition
-  endpoint: /template/policy/definition/aclv6/
 - name: url_filtering_definition
   endpoint: /template/policy/definition/urlfiltering/
-- name: security_policy
-  endpoint: /template/policy/security/
-- name: mesh_topology_policy_definition
-  endpoint: /template/policy/definition/mesh/
-- name: preferred_color_group_policy_object
-  endpoint: /template/policy/list/preferredcolorgroup/
-- name: localized_policy
-  endpoint: /template/policy/vedge/
-- name: rule_set_policy_definition
-  endpoint: /template/policy/definition/ruleset/
-- name: custom_application
-  endpoint: /template/policy/customapp/
-- name: dns_security_policy_definition
-  endpoint: /template/policy/definition/dnssecurity/
-- name: feature_device_template
-  endpoint: /template/device/object/%i
+- name: scope
+  endpoint: /v1/resource-domain/
+- name: ipv6_prefix_list_policy_object
+  endpoint: /template/policy/list/ipv6prefix/
 - name: app_probe_class_policy_object
   endpoint: /template/policy/list/appprobe/
-- name: standard_community_list_policy_object
-  endpoint: /template/policy/list/community/
-- name: cflowd_policy_definition
-  endpoint: /template/policy/definition/cflowd/
-- name: cloud_provider_settings
-  endpoint: /settings/configuration/cloudProviderSetting
-- name: tloc_list_policy_object
-  endpoint: /template/policy/list/tloc/
-- name: region_list_policy_object
-  endpoint: /template/policy/list/region/
-- name: protocol_list_policy_object
-  endpoint: /template/policy/list/protocolname/
-- name: qos_map_policy_definition
-  endpoint: /template/policy/definition/qosmap/
-- name: data_fqdn_prefix_list_policy_object
-  endpoint: /template/policy/list/fqdn/
-- name: data_ipv6_prefix_list_policy_object
-  endpoint: /template/policy/list/dataipv6prefix/
-- name: ipv6_device_acl_policy_definition
-  endpoint: /template/policy/definition/deviceaccesspolicyv6/
 - name: ipv4_acl_policy_definition
   endpoint: /template/policy/definition/acl/
-- name: zone_list_policy_object
-  endpoint: /template/policy/list/zone/
-- name: vpn_list_policy_object
-  endpoint: /template/policy/list/vpn/
-- name: class_map_policy_object
-  endpoint: /template/policy/list/class/
-- name: geo_location_list_policy_object
-  endpoint: /template/policy/list/geolocation/
-- name: ips_signature_list_policy_object
-  endpoint: /template/policy/list/ipssignature/
-- name: vedge_inventory
-  endpoint: /device/vedgeinventory/detail
+- name: local_application_list_policy_object
+  endpoint: /template/policy/list/localapp/
+- name: extended_community_list_policy_object
+  endpoint: /template/policy/list/extcommunity/
 - name: vpn_membership_policy_definition
   endpoint: /template/policy/definition/vpnmembershipgroup/
 - name: zone_based_firewall_policy_definition
   endpoint: /template/policy/definition/zonebasedfw/
-- name: data_ipv4_prefix_list_policy_object
-  endpoint: /template/policy/list/dataprefix/
-- name: application_aware_routing_policy_definition
-  endpoint: /template/policy/definition/approute/
-- name: local_application_list_policy_object
-  endpoint: /template/policy/list/localapp/
-- name: policer_policy_object
-  endpoint: /template/policy/list/policer/
-- name: ipv6_prefix_list_policy_object
-  endpoint: /template/policy/list/ipv6prefix/
-- name: application_list_policy_object
-  endpoint: /template/policy/list/app/
 - name: color_list_policy_object
   endpoint: /template/policy/list/color/
-- name: tag
-  endpoint: /v1/tags
-- name: traffic_data_policy_definition
-  endpoint: /template/policy/definition/data/
-- name: ipv4_prefix_list_policy_object
-  endpoint: /template/policy/list/prefix/
-- name: domain_list_policy_object
-  endpoint: /template/policy/list/localdomain/
+- name: data_ipv4_prefix_list_policy_object
+  endpoint: /template/policy/list/dataprefix/
+- name: application_list_policy_object
+  endpoint: /template/policy/list/app/
+- name: data_fqdn_prefix_list_policy_object
+  endpoint: /template/policy/list/fqdn/
+- name: qos_map_policy_definition
+  endpoint: /template/policy/definition/qosmap/
+- name: mirror_policy_object
+  endpoint: /template/policy/list/mirror/
+- name: cli_device_template
+  endpoint: /template/device/
+- name: route_policy_definition
+  endpoint: /template/policy/definition/vedgeroute/
+- name: hub_and_spoke_topology_policy_definition
+  endpoint: /template/policy/definition/hubandspoke/
+- name: advanced_inspection_profile_policy_definition
+  endpoint: /template/policy/definition/advancedinspectionprofile/
+- name: class_map_policy_object
+  endpoint: /template/policy/list/class/
+- name: cflowd_policy_definition
+  endpoint: /template/policy/definition/cflowd/
 - name: as_path_list_policy_object
   endpoint: /template/policy/list/aspath/
-- name: feature_templates
-  endpoint: /template/feature/object/%i
+- name: tls_ssl_profile_policy_definition
+  endpoint: /template/policy/definition/sslutdprofile/
